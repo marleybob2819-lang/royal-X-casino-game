@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── DESIGN TOKENS ─────────────────────────────────────────── */
+:root {
+  --font-cinzel: 'Cinzel', 'Georgia', serif;
+  --font-lato:   'Lato', 'Arial', sans-serif;
+
+  /* Backgrounds */
+  --bg:        #0D0D12;
+  --bg-card:   #13131A;
+  --bg-alt:    #0A0A10;
+  --bg-dark:   #06040C;
+  --bg-subtle: #161622;
+
+  /* Gold — used sparingly */
+  --gold:      #C9A84C;
+  --gold-dim:  #8A6B28;
+
+  /* Text */
+  --text:      #E8E4DC;
+  --text-2:    #888;
+  --text-3:    #555;
+
+  /* Borders */
+  --line:      #1E1E2A;
+  --line-gold: rgba(201,168,76,0.25);
+
+  /* Aliases used in blog/inner pages */
+  --text-muted: #888;
+  --border:     #1E1E2A;
+  --bg-section: #0A0A10;
+}
+
+/* ── SCROLLBAR ──────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+/* ── SELECTION ─────────────────────────────────────────────── */
+::selection { background: rgba(201,168,76,0.2); color: var(--text); }
+
+/* ── BASE ───────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-lato);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-cinzel);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  img { max-width: 100%; height: auto; display: block; }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  section { contain: layout style; }
+}
+
+/* ── KEYFRAMES ──────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+/* ── COMPONENTS ─────────────────────────────────────────────── */
+@layer components {
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           text-sm font-bold tracking-wide rounded-lg cursor-pointer
+           transition-all duration-200;
+    font-family: var(--font-cinzel);
+  }
+
+  .btn-gold {
+    @apply btn;
+    background: var(--gold);
+    color: #0D0D12;
+  }
+  .btn-gold:hover { background: #D4AF37; }
+
+  .btn-gold-lg {
+    @apply btn-gold px-10 py-4 text-base rounded-xl;
+  }
+
+  .btn-outline {
+    @apply btn border;
+    color: var(--gold);
+    border-color: var(--line-gold);
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.06);
+    border-color: var(--gold);
+  }
+
+  /* Keep old class name working */
+  .btn-primary { @apply btn-gold; }
+
+  /* Cards */
+  .card {
+    @apply rounded-xl border transition-colors duration-200;
+    background: var(--bg-card);
+    border-color: var(--line);
+  }
+  .card:hover { border-color: var(--line-gold); }
+
+  /* Keep old class name working */
+  .casino-card { @apply card; }
+
+  /* Section label */
+  .label {
+    @apply inline-flex items-center gap-2 text-xs font-bold
+           tracking-[0.2em] uppercase mb-3;
+    color: var(--gold);
+    font-family: var(--font-lato);
+  }
+  .label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+  /* Keep old class name working */
+  .section-label { @apply label; }
+
+  /* Divider */
+  .divider {
+    @apply w-16 h-px mt-3 mb-6 mx-auto;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  /* Keep old class name working */
+  .gold-divider { @apply divider; }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold;
+    background: rgba(201,168,76,0.1);
+    color: var(--gold);
+    border: 1px solid var(--line-gold);
+  }
+  .badge-hot {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-[10px] font-black tracking-wide uppercase;
+    background: rgba(239,68,68,0.15);
+    color: #f87171;
+    border: 1px solid rgba(239,68,68,0.2);
+  }
+  .badge-gold  { @apply badge; }
+  .badge-green {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold;
+    background: rgba(34,197,94,0.1);
+    color: #4ade80;
+    border: 1px solid rgba(34,197,94,0.2);
+  }
+  .badge-red {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold;
+    background: rgba(239,68,68,0.1);
+    color: #f87171;
+    border: 1px solid rgba(239,68,68,0.2);
+  }
+
+  /* Page hero (used by inner pages) */
+  .page-hero {
+    @apply pt-32 pb-16 text-center;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Article prose */
+  .article-body h2 { @apply text-2xl font-bold mt-10 mb-4; color: var(--gold); }
+  .article-body h3 { @apply text-lg font-bold mt-8 mb-3; color: var(--text); }
+  .article-body h4 { @apply text-base font-bold mt-6 mb-2; color: var(--gold); }
+  .article-body p  { @apply text-sm leading-relaxed mb-4; color: var(--text-2); }
+  .article-body ul { @apply list-disc pl-6 space-y-1.5 mb-4 text-sm; color: var(--text-2); }
+  .article-body ol { @apply list-decimal pl-6 space-y-1.5 mb-4 text-sm; color: var(--text-2); }
+  .article-body li { @apply leading-relaxed; }
+  .article-body strong { color: var(--text); font-weight: 700; }
+  .article-body a   { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .article-body table {
+    @apply w-full text-sm border-collapse mb-6 rounded-lg overflow-hidden;
+  }
+  .article-body th {
+    @apply px-4 py-3 text-left text-xs font-bold uppercase tracking-wider;
+    background: rgba(201,168,76,0.08);
+    color: var(--gold);
+    border-bottom: 1px solid var(--line);
+  }
+  .article-body td {
+    @apply px-4 py-3 border-b text-sm;
+    border-color: var(--line);
+    color: var(--text-2);
+  }
+  .article-body img {
+    @apply rounded-lg w-full mb-6;
+    border: 1px solid var(--line);
+  }
+  .article-body figcaption {
+    @apply text-xs text-center mt-1 mb-6;
+    color: var(--text-3);
+  }
+  .article-body blockquote {
+    @apply border-l-2 pl-5 py-2 my-5 rounded-r;
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.04);
+    color: var(--text-2);
+    font-style: italic;
+  }
+
+  /* Nav active */
+  .nav-active { color: var(--gold) !important; }
+
+  /* Gold hover — used on server-component <a> CTA buttons */
+  .gold-cta {
+    background: var(--gold);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+  .gold-cta:hover {
+    background: #D4AF37;
+    box-shadow: 0 0 18px rgba(201,168,76,0.55), 0 0 36px rgba(201,168,76,0.25);
+    transform: translateY(-1px);
+  }
+  .gold-cta:active {
+    transform: translateY(0);
+    box-shadow: 0 0 10px rgba(201,168,76,0.4);
+  }
+
+  /* Stat number */
+  .stat-number {
+    @apply text-3xl font-extrabold block;
+    font-family: var(--font-cinzel);
+    color: var(--gold);
+  }
+}
+
+/* ── REDUCED MOTION ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── PRINT ──────────────────────────────────────────────────── */
+@media print {
+  header, footer, .btn-gold, .btn-outline { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
