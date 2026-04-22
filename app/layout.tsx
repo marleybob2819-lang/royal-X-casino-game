@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-PK" dir="ltr" className={`${cinzel.variable} ${lato.variable}`} suppressHydrationWarning>
+    <html lang="en-PK" dir="ltr" translate="no" className={`${cinzel.variable} ${lato.variable}`} suppressHydrationWarning>
       <head>
         {/* Favicon */}
         <link rel="icon"       href="/images/FAVICON-Royalx-Casino.webp" type="image/webp" />

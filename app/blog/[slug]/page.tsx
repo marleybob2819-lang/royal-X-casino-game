@@ -37,7 +37,7 @@ function inlineHtml(text: string): string {
 
 /** Minimal markdown → JSX renderer */
 function renderContent(md: string) {
-  const lines = md.trim().split("\n");
+  const lines = md.trim().replace(/\r/g, "").split("\n");
   const elements: React.ReactNode[] = [];
   let i = 0;
 
